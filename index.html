@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Londres, Nouvel An</title>
+<meta name="claude:search" content="Programme de voyage à Londres du 31 décembre 2026 au 3 janvier 2027, heure par heure, présenté comme un plan de métro à quatre lignes de couleur. On y suit chaque étape, les billets, le retrait des clés, les trajets et le budget transport, avec une liste à cocher et un mode présentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion travel poster for a New Year trip, clear enough to present out loud
+   IDEA a London transit map: each day is a coloured line, each place a station, the trip told stop by stop
+   PICTURE a night skyline with New Year fireworks over the Thames, then the four day lines drawn as a route map
+   COLOUR night ink hero, white pages, four line colours (red, blue, green, magenta) in full-width bands
+   TYPE Unbounded 800 display + Outfit text
+   LAYOUT hero scene full width, title in the sky; map band; one coloured chapter per day; practical band; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0e16);--ink:light-dark(#12141c,#eef1f8);--mute:light-dark(#596173,#a5adc0);--card:light-dark(#f3f4f8,#161a26);--rule:light-dark(#e2e5ec,#262c3c);--night:#0b1030;--c:#e2231a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Outfit,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+a{color:inherit}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);overflow-x:auto;max-width:none}
+nav.top a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;min-height:40px}
+nav.top a:hover,nav.top a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+nav.top a i{width:12px;height:12px;border-radius:50%;background:var(--dc);flex:none}
+.present{margin-left:auto;flex:none;appearance:none;border:0;background:#fff;color:var(--night);font:800 15px Outfit,sans-serif;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.present:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.hero{position:relative;background:linear-gradient(#070a22 0%,#151a4a 45%,#3b1f5e 78%,#7a2f5c 100%);color:#fff;overflow:hidden}
+.scenebox{position:relative;height:clamp(230px,36vw,480px);margin-top:-20px}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;z-index:2;padding:clamp(40px,6vw,84px) max(5vw,16px) 0;max-width:1180px;width:100%;margin-inline:auto}
+.hero h1{font-size:clamp(38px,6.4vw,80px);font-weight:800}
+.hero .dates{font-size:clamp(18px,2.2vw,24px);margin:14px 0 0;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--dc);color:#fff;font-weight:600;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:15px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:26px}
+.figs b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.figs span{font-size:15px;opacity:.85}
+.burst{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.burst{animation:pop 4.8s ease-out infinite}@keyframes pop{0%{transform:scale(.2);opacity:0}12%{opacity:1}55%{transform:scale(1);opacity:.9}100%{transform:scale(1.08);opacity:0}}}
+.map h2,.prat h2{font-size:clamp(30px,4vw,48px)}
+.lede{font-size:19px;color:var(--mute);max-width:60ch;margin:12px 0 28px}
+.lines{display:grid;gap:22px}
+.ln{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;align-items:center;text-decoration:none}
+.ln .lab{font-weight:800;font-size:18px;line-height:1.2}
+.ln .lab small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.track{position:relative;display:flex;justify-content:space-between;gap:8px;padding-top:30px}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:10px;border-radius:5px;background:var(--dc)}
+.st{position:relative;flex:1 1 0;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
+.st::before{content:"";position:absolute;left:50%;top:-26px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg);border:5px solid var(--dc)}
+.day{border-top:14px solid var(--dc)}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:28px}
+.dnum{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(64px,11vw,150px);line-height:.85;color:var(--dc)}
+.dhead .kick{font-weight:800;color:var(--dc);font-size:17px}
+.dhead h2{font-size:clamp(28px,4.2vw,52px);margin-top:6px}
+.dhead p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:0 0 34px}
+.hl div{background:var(--dc);color:#fff;border-radius:16px;padding:16px 18px;font-weight:600;line-height:1.3}
+.hl div b{display:block;font-family:Unbounded,sans-serif;font-size:13px;opacity:.85;margin-bottom:6px;font-weight:600}
+.note{border-left:6px solid var(--dc);background:color-mix(in srgb,var(--dc) 10%,var(--bg));border-radius:12px;padding:14px 16px;margin:0 0 30px}
+ol.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:max-content 30px minmax(0,1fr);column-gap:16px}
+.time{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,24px);white-space:nowrap;text-align:right;min-width:3.6em;padding-top:4px;font-variant-numeric:tabular-nums}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--dc)}
+.stop:first-child .rail::before{top:14px}.stop:last-child .rail::before{bottom:auto;height:16px}
+.dot{position:absolute;left:50%;top:6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg);border:5px solid var(--dc)}
+.stop.big .dot{width:28px;height:28px;margin-left:-14px;top:3px;border-width:6px}
+.body{padding-bottom:26px}
+.body h3{font-family:Outfit,sans-serif;font-weight:800;font-size:21px;letter-spacing:0;line-height:1.25}
+.flag{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--dc);color:var(--dc);border-radius:6px;padding:0 6px;margin-left:8px;vertical-align:3px}
+.how{display:inline-block;margin-top:6px;font-size:15px;color:var(--mute);background:var(--card);border-radius:8px;padding:3px 10px}
+.tip{margin:6px 0 0;color:var(--mute);font-size:16px}
+.fiche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.fiche div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.fiche b{display:block;font-size:13px;font-weight:800;color:var(--dc);margin-bottom:4px}
+.alt{background:var(--card);border-radius:14px;padding:14px 16px}
+.prat{background:var(--card)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-bottom:34px}
+.pgrid div{background:var(--bg);border-radius:16px;padding:18px}
+.pgrid h3{font-family:Outfit,sans-serif;font-weight:800;font-size:19px;letter-spacing:0;margin-bottom:6px}
+.pgrid p{margin:0;color:var(--mute);font-size:16px}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:8px}
+.checks label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:#e2231a}
+.checks small{display:block;color:var(--mute);font-size:14px}
+.checks .hot{color:#e2231a;font-weight:800}
+.checks input:checked+span{opacity:.5;text-decoration:line-through}
+footer{background:var(--night);color:#fff}
+footer p{margin:0;opacity:.85;font-size:15px;max-width:70ch}
+#deck{position:fixed;inset:0;z-index:50;display:none;background:var(--sbg,#0b1030);color:var(--sink,#fff)}
+#deck.on{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#slide{overflow:auto;display:grid;align-content:center;padding:clamp(24px,5vw,72px) max(6vw,20px)}
+#slide .in{max-width:1100px;width:100%;margin-inline:auto}
+.s-k{font-weight:800;font-size:clamp(16px,1.8vw,22px);opacity:.85}
+.s-t{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(36px,6.2vw,84px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 0;text-wrap:balance}
+.s-time{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(28px,4vw,52px);color:var(--sdc)}
+.s-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(20px,3vw,36px)}
+.s-g div{border-top:6px solid var(--sdc);padding-top:12px;font-size:clamp(17px,1.7vw,22px);line-height:1.4}
+.s-g b{display:block;font-size:clamp(13px,1.2vw,16px);text-transform:none;opacity:.7;margin-bottom:6px}
+.s-l{list-style:none;padding:0;margin:clamp(20px,3vw,36px) 0 0;display:grid;gap:12px;font-size:clamp(18px,2vw,26px);font-weight:600}
+.s-l li{display:flex;gap:14px;align-items:baseline}
+.s-l li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--sdc,#fff);transform:translateY(-2px)}
+.s-sky{position:relative;height:clamp(160px,32vh,320px);margin-top:28px;border-radius:20px;overflow:hidden;background:linear-gradient(#070a22,#3b1f5e 80%,#7a2f5c)}
+.s-sky svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);background:rgba(0,0,0,.18)}
+.bar button{appearance:none;border:0;background:rgba(255,255,255,.16);color:inherit;font:600 16px Outfit,sans-serif;border-radius:999px;min-width:48px;min-height:44px;padding:0 16px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.bar .n{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.85}
+.prog{height:4px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;background:currentColor;width:0}
+@media(max-width:760px){.fiche,.s-g{grid-template-columns:minmax(0,1fr)}.ln{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.stop{grid-template-columns:max-content 24px minmax(0,1fr);column-gap:10px}.time{min-width:0}.rail::before{width:6px;margin-left:-3px}.dot{width:18px;height:18px;margin-left:-9px;border-width:4px}.stop.big .dot{width:22px;height:22px;margin-left:-11px}.dhead{grid-template-columns:minmax(0,1fr)}.track{flex-direction:column;padding:0 0 0 34px;gap:14px}.track::before{left:8px;right:auto;top:0;bottom:0;width:8px;height:auto}.st{text-align:left}.st::before{left:-26px;top:0;margin-left:-11px}}
+.st::before{box-sizing:border-box}@media(min-width:601px){.st::before{top:-24px}}
+.riv{margin-top:14px;border-radius:18px;overflow:hidden;background:var(--card)}
+.riv h4{margin:0;padding:16px 18px 4px;font-size:19px;font-weight:800}
+.riv>p{margin:0;padding:0 18px 14px;color:var(--mute);font-size:15px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,16%,130px) minmax(0,1fr)}
+.rr>div{padding:9px 12px;display:flex;align-items:center;gap:10px;line-height:1.25;font-size:15px;font-weight:600}
+.rr small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rr .g{flex-direction:row-reverse;text-align:right}
+.rr .w{background:#1f4f8f;color:#fff;justify-content:center;text-align:center;font-size:13px;padding:6px 4px}
+.rr.br .w{background:repeating-linear-gradient(90deg,#c9ced9 0 10px,#aeb5c4 10px 12px);color:#12141c;font-weight:800}
+.rr.br>div{min-height:36px}
+.rr.hd>div{font-weight:800;padding-block:8px}.rr.hd .g,.rr.hd .d{color:var(--dc)}
+.rr svg{flex:none;width:54px;height:54px;fill:var(--dc)}
+@media(max-width:600px){.rr{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}.rr>div{padding:8px;gap:6px;font-size:14px}.rr .g,.rr .d{flex-direction:column;align-items:center;text-align:center;justify-content:center}.rr .w{font-size:11.5px;padding-inline:1px!important}.rr svg{width:44px;height:44px}.stop:has(.riv) .body{overflow:visible}}
+.pas{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;font-weight:600}.pas b{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;color:var(--dc)}
+.tr{border-top:14px solid #1f4fd8;--dc:#1f4fd8}.tr h2{font-size:clamp(30px,4vw,48px)}.tr h3{font-size:clamp(22px,2.6vw,30px);margin:40px 0 14px}
+.tr .pgrid{margin:0}.tr .pgrid div{background:var(--card)}.tr .pgrid h3{font-size:19px;margin:0 0 6px}
+.how4{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.how4 li{counter-increment:n;background:var(--card);border-radius:16px;padding:18px;color:var(--mute);font-size:16px}
+.how4 b{display:block;color:var(--ink);font-size:19px;font-weight:800;margin-bottom:6px}
+.how4 b::before{content:counter(n);display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:50%;border:5px solid var(--dc);box-sizing:border-box;font-size:14px}
+.site{list-style:none;margin:0;padding:0}.site li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--rule)}
+.site a{font-weight:800;text-underline-offset:3px;overflow-wrap:anywhere}.site span{color:var(--mute)}
+@media(max-width:600px){.site li{grid-template-columns:minmax(0,1fr)}}
+.fix{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.fix li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px;line-height:1.3}
+.fix b{font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;color:var(--dc);white-space:nowrap}
+.fix small{display:block;color:var(--mute);font-size:14px}
+.map h3,.bud h3{font-size:clamp(22px,2.6vw,30px);margin-top:46px}
+.bud{border-top:14px solid #ffd76a}.bud h2{font-size:clamp(30px,4vw,48px)}
+.tot{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 30px}
+.tot b{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,64px);line-height:1}
+.tot span{color:var(--mute)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.cost b{font-weight:800}.cost .p{font-family:Unbounded,sans-serif;font-weight:800;color:var(--dc)}
+.cost small{grid-column:1/-1;color:var(--mute);font-size:15px}
+.cost i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--dc);width:var(--w)}
+.bud .pgrid{margin:28px 0 0}.bud .pgrid div{background:var(--card)}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap" id="nav">
+  <a href="#voyage">Le voyage</a>
+</div></nav>
+
+<header class="hero" id="haut">
+  <div class="t">
+    <h1>Londres,<br>le Nouvel An en quatre lignes</h1>
+    <p class="dates">Du jeudi 31 décembre 2026 au dimanche 3 janvier 2027 · base à Marylebone</p>
+    <div class="chips" id="chips"></div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="scenebox"><svg class="scene" id="scene" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+</header>
+
+<section class="band map" id="voyage"><div class="wrap">
+  <h2>Le voyage en un coup d’œil</h2>
+  <p class="lede">Quatre jours, quatre lignes. Chaque jour a sa couleur, chaque arrêt est une étape. Les temps forts sont sur la carte, le détail heure par heure plus bas.</p>
+  <div class="lines" id="lines"></div>
+  <h3>Les heures qui ne bougent pas</h3>
+  <ul class="fix" id="fix"></ul>
+</div></section>
+
+<main id="days"></main>
+
+<section class="band tr" id="transports"><div class="wrap">
+  <h2>Les transports, simplement</h2>
+  <p class="lede">Pas de ticket à acheter pour le métro et le bus. Ta carte bancaire sans contact ou ton téléphone sert de titre de transport.</p>
+  <ol class="how4">
+    <li><b>Entrer</b>Pose ta carte ou ton téléphone sur le lecteur jaune du portique. Il s’ouvre.</li>
+    <li><b>Suivre sa ligne</b>Repère la couleur de la ligne, puis la direction : Northbound (nord), Southbound (sud), Eastbound (est), Westbound (ouest).</li>
+    <li><b>Sortir</b>Pose la même carte ou le même téléphone à la sortie. Si tu oublies, tu paies le tarif maximum.</li>
+    <li><b>Ne rien calculer</b>Le prix est débité tout seul et s’arrête au plafond du jour : 8,90 £ en zones 1-2.</li>
+  </ol>
+  <h3>Les pièges à éviter</h3>
+  <div class="pgrid">
+    <div><h3>Un moyen de paiement chacun</h3><p>À deux : une carte pour l’un, un téléphone pour l’autre, ou deux cartes. Et le même du matin au soir. L’iPhone et la carte qu’il contient comptent comme deux moyens différents.</p></div>
+    <div><h3>Dans le bus</h3><p>On valide seulement en montant, jamais en descendant. 1,85 £, avec les bus suivants gratuits pendant 1 h. Pas de paiement en espèces.</p></div>
+    <div><h3>Le train de Gatwick</h3><p>Même principe : tu valides à l’aéroport et à Victoria. Monte dans un train Southern. Le Gatwick Express est facturé 24 £.</p></div>
+    <div><h3>Si ta carte est refusée</h3><p>Prends une carte Oyster à une machine du métro et charge-la. La carte coûte 10,50 £, non remboursés. Une chacun.</p></div>
+  </div>
+  <h3>Les sites officiels</h3>
+  <ul class="site">
+    <li><a href="https://tfl.gov.uk/how-to-pay/visitors-to-london">tfl.gov.uk</a><span>Métro et bus : règles, plafonds, itinéraires et état des lignes. Rien à acheter si tu paies sans contact.</span></li>
+    <li><a href="https://www.southernrailway.com/journey/gatwick-airport-to-london-victoria">southernrailway.com</a><span>Billets de train entre Gatwick et Victoria, si tu en veux un à l’avance.</span></li>
+    <li><a href="https://www.southernrailway.com/tickets/airport-advance">Billet Airport Advance</a><span>Moins cher au départ de Gatwick, mais valable sur un seul train. Risqué si l’avion a du retard.</span></li>
+    <li><a href="https://www.nationalrail.co.uk">nationalrail.co.uk</a><span>Horaires et perturbations de tous les trains. À regarder la veille du retour.</span></li>
+  </ul>
+</div></section>
+
+<section class="band bud" id="budget"><div class="wrap">
+  <h2>Le budget transport</h2>
+  <p class="lede">Trains et métro sur place, pour tout le séjour. Hors avion, et hors bateau et bus de Noël, déjà réservés.</p>
+  <div class="tot"><div><b id="t1"></b><span>par personne, au maximum</span></div><div><b id="t2"></b><span>pour deux, au maximum</span></div></div>
+  <div id="costs"></div>
+  <div class="pgrid">
+    <div><h3>Pourquoi « au maximum »</h3><p>Le métro est plafonné : 8,90 £ par jour en zones 1-2, 12,80 £ en zones 1-4 (Wembley est en zone 4). Au-delà, les trajets sont gratuits jusqu’à 4h29.</p></div>
+    <div><h3>Avec Gatwick Express</h3><p>24 £ par trajet au lieu de 19,20 £ et 10,70 £. Compte 18,10 £ de plus par personne, pour un temps de trajet proche.</p></div>
+    <div><h3>En euros</h3><p>Conversion faite à 1 £ = 1,15 €, une hypothèse. Le taux du jour et les frais de ta banque changent le total.</p></div>
+  </div>
+</div></section>
+
+<section class="band prat" id="pratique"><div class="wrap">
+  <h2>Le mode d’emploi</h2>
+  <p class="lede">L’essentiel sur place, et la liste à cocher avant de partir.</p>
+  <div class="pgrid">
+    <div><h3>L’adresse</h3><p>38 Lavendon House, 8 Paveley Street, NW8 8TJ. Studio 2, étage 5. Stations : Marylebone (~12 min à pied), St John’s Wood ou Baker Street (~15 min).</p></div>
+    <div><h3>Joindre l’hôte</h3><p>D’abord par la messagerie de ta réservation. Sans réponse en 15 min, ou en urgence : David +44 7552 441862, Sarah +44 7887 718048.</p></div>
+    <div><h3>Les clés</h3><p>Aller : KeyNest, 51-53 Church Street, avant 22h30 le 31. Retour : au même endroit, entre 8h et 12h le 3.</p></div>
+    <div><h3>Pour entrer au Royaume-Uni</h3><p>Passeport valide et ETA, l’autorisation électronique de voyage. Chaque voyageur a la sienne.</p></div>
+    <div><h3>La ligne à retenir</h3><p>La Bakerloo relie en direct Marylebone, Edgware Road, Oxford Circus, Piccadilly Circus, Charing Cross et Waterloo. C’est ton fil rouge.</p></div>
+    <div><h3>État du métro</h3><p>Les grèves annoncées du 31 au 7 janvier sont suspendues. Le 2, aucune fermeture ne touche tes trajets. Le 3, la Central est coupée à l’ouest de White City : sans effet pour toi.</p></div>
+    <div><h3>Les durées de trajet</h3><p>Ce sont des estimations. Vérifie-les sur Citymapper ou TfL la veille de chaque journée.</p></div>
+    <div><h3>Ce qui a sauté</h3><p>Sky Garden : le bateau occupe son créneau.</p></div>
+  </div>
+  <h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px">À faire avant de partir</h3>
+  <ul class="checks" id="checks"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Programme mis à jour le 29 décembre 2026. Vérifiés en ligne à cette date : <a href="https://www.householddivision.org.uk/changing-the-guard-calendar">cérémonie de Buckingham</a>, <a href="https://www.cityexperiences.com/london/city-cruises/sightseeing-schedule/">horaires des bateaux</a>, <a href="https://www.lego.com/en-gb/stores/store/lsq">Lego Store</a>, <a href="https://tfl.gov.uk/status-updates/strikes">grèves du métro</a>. Les autres horaires et les durées de trajet sont à reconfirmer la veille.</p>
+</div></footer>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Présentation">
+  <div id="slide"></div>
+  <div><div class="prog"><i id="prog"></i></div>
+  <div class="bar"><button id="prev" aria-label="Diapo précédente">←</button><button id="next" aria-label="Diapo suivante">→</button><button id="full">Plein écran</button><span class="n" id="count"></span><button id="close">Quitter</button></div></div>
+</div>
+
+<script>
+{
+const DATA={"days":[{"id":"j1","tab":"Jeu 31","note":"<b>Clés à 16h05, dernier retrait à 22h30.</b> Les boutiques passent avant, parce que le Lego Store ferme à 17h. Le soir, tu ressors sans bagages.","stops":[
+["7h40","Atterrissage à Gatwick","","","Passeport, ETA, bagages : 45 min à 1 h.",1,"","j1|7h40"],
+["8h40","Train pour Victoria","r","Southern, ~30 à 45 min","Bagages gardés avec toi jusqu’à 16h20.",0,"","j1|8h40"],
+["9h40","Bond Street","t","Victoria line → Green Park, Jubilee → Bond Street","",0,"","j1|9h40"],
+["10h","Disney Store","w","350-352 Oxford Street","Horaires du 31 à vérifier.",1,"","j1|10h"],
+["10h35","Oxford Street","w","~10 à 15 min vers l’est, jusqu’à Oxford Circus","",0,"","j1|11h15"],
+["10h50","Gymshark","w","165 Regent Street, ~5 min","",0,"","j1|11h30"],
+["11h15","Ralph","w","1 New Bond Street, ~8 min","",1,"","ralph"],
+["12h","Hamleys","w","188-196 Regent Street, ~8 min","",1,"","j1|12h"],
+["12h40","Build-A-Bear","","Dans Hamleys, 3e étage","",0,"","j1|12h45"],
+["13h10","Carnaby Street","w","~3 min, derrière Regent Street","",0,"","j1|13h15"],
+["13h25","Soho","w","En descendant vers le sud","",0,"","j1|13h45"],
+["13h45","Déjeuner à Chinatown","w","~5 min","",1,"","j1|14h15"],
+["14h35","Lego Store","w","3 Swiss Court, Leicester Square","",1,"Ferme à 17h","j1|15h"],
+["15h10","M&M’s World","w","Juste à côté","",0,"","j1|15h30"],
+["15h30","Ecrans","w","~5 min","",1,"De jour","scrday"],
+["15h40","Métro vers les clés","t","Bakerloo directe, Piccadilly Circus → Edgware Road, ~10 min","Direction Queen’s Park ou Harrow."],
+["16h05","KeyNest","w","51-53 Church Street, ~6 min","",1,"Avant 22h30","key"],
+["16h20","Appart","w","~12 min, 8 Paveley Street","Une vraie pause : la nuit sera longue.",1,"","flat"],
+["17h15","On ressort sans bagages","t","Marylebone (~12 min à pied), Bakerloo → Piccadilly Circus","Petit sac, billet du feu, vêtements chauds."],
+["17h45","Ecrans","","À la sortie du métro","",1,"De nuit","scrnight"],
+["17h55","Lumières","w","~2 min","",0,"","j1|17h30"],
+["18h10","Neal’s Yard","w","~15 min","",0,"","j1|16h"],
+["18h25","Covent Garden","w","~5 min","",0,"","j1|16h30"],
+["18h40","Dîner autour de Covent Garden","","Sur place","Réserve : c’est le soir le plus chargé de l’année.",1],
+["19h45","Marche vers ta porte d’entrée","w","Selon la porte indiquée sur ton billet","Ne compte pas sur Charing Cross : métro fermé dès 18h. Covent Garden : sortie seule dès 19h."],
+["20h","Feu","w","Portes de 20h à 22h30","",1,"Billet","j1|20h"],
+["0h30","Retour","w","~25 min de marche, puis métro de nuit","",0,"","j1|0h30"]]},{"id":"j2","tab":"Ven 1er","note":"<b>Trois billets, trois horaires : 10h, 14h, 16h30.</b> Pas de cérémonie à Buckingham ce jour-là. Big Ben et Westminster passent au soir, une fois la parade finie.","stops":[
+["8h40","Wembley","t","Jubilee directe, St John’s Wood → Wembley Park","",0,"","pixgo"],
+["9h40","Devant l’expo","w","~5 min depuis la station","20 min de marge si le métro traîne."],
+["10h","Pixar","","Fulton Road","",1,"Billet","j4|10h"],
+["11h30","Retour vers le centre","t","Jubilee directe, Wembley Park → Green Park, ~30 min"],
+["12h10","Déjeuner vers Green Park","","Sur place","Jour férié : repère une adresse ouverte la veille, ou mange à Wembley Park avant de partir."],
+["13h","Parade","w","Sur Piccadilly, devant le Ritz","",1,"Gratuit","parade"],
+["13h40","Marche vers Hyde Park","w","~15 min par Green Park"],
+["14h","Winter Wonderland","","Entrée entre 14h et 15h","",1,"Billet","j2|14h15"],
+["15h50","Direction le musée","t","Piccadilly line, Hyde Park Corner → South Kensington, 2 arrêts","La grève prévue sur cette ligne a été suspendue."],
+["16h30","NHM","","Cromwell Road","",1,"Billet","j2|15h30"],
+["17h50","Harrods","w","~10 à 15 min","",0,"Option","j2|17h50"],
+["18h20","Direction Westminster","t","Knightsbridge → Green Park (Piccadilly), puis Jubilee → Westminster, ~15 min"],
+["18h40","West","","À la sortie du métro","",1,"De nuit","west"],
+["19h","Eye","w","~5 min","",1,"","eye"],
+["19h30","Waterloo","w","~10 min depuis le London Eye","",1,"","j2|13h"],
+["19h45","Dîner près de Waterloo","w","Autour de la gare ou Lower Marsh","Jour férié : repère une adresse ouverte la veille."],
+["21h","Retour à l’appart","t","Bakerloo directe, Waterloo → Marylebone, ~15 min + 12 min à pied"]]},{"id":"j3","tab":"Sam 2","note":"<b>Deux heures à tenir : le bateau de 16h35 et le bus de 19h30.</b> Entre les deux, Somerset House et sa patinoire illuminée.","stops":[
+["9h20","Départ de l’appart","w","~15 min jusqu’à Baker Street"],
+["10h","Portobello","t","Baker Street → Ladbroke Grove, Circle ou Hammersmith & City","",1,"","j3|10h"],
+["11h45","Déjeuner sur le marché","","Sur place","Garde un peu de place pour Borough Market."],
+["12h30","St Paul’s","t","Notting Hill Gate, Central line directe","",0,"Pile à l’heure","j3|13h"],
+["13h15","St Paul’s","","","Visite de l’extérieur.",1,"","j3|13h45"],
+["13h40","Millennium","w","~5 min","",0,"","j3|14h15"],
+["14h10","Borough","w","~15 min par la rive sud","",1,"","j3|14h45"],
+["15h05","Leadenhall","w","~15 min par London Bridge","",1,"","j3|18h"],
+["15h30","Tour","w","~12 min","",0,"","j3|16h15"],
+["15h50","Tower Bridge","w","~5 min","Coucher du soleil vers 16h.",1,"","j3|15h45"],
+["16h15","File d’attente à Tower Pier","w","~7 min"],
+["16h35","Bateau","","Tower Pier → Westminster Pier, ~35 à 40 min","",1,"Billet","boat"],
+["17h15","Débarquement à Westminster Pier","","Au pied de Big Ben"],
+["17h45","Somerset","w","~25 min par Victoria Embankment","",1,"","j1|17h"],
+["18h30","Marche vers Leicester Square","w","~15 min par le Strand","De quoi manger un morceau sur le pouce avant le bus."],
+["19h30","Bus","w","1-5 Coventry Street, être là à 19h15","",1,"Billet","bus"],
+["21h","Retour à l’appart","t","Piccadilly Circus, Bakerloo → Marylebone, ~10 min + 12 min à pied","Prépare les valises ce soir : départ à 8h15 demain."]],"alt":"<b>Bateau raté ?</b> Tower Hill → Westminster, District ou Circle line, ~20 min. De là, à pied vers Somerset House."},{"id":"j4","tab":"Dim 3","note":"<b>La cérémonie est à 10h, pas à 11h.</b> Badge rendu à 8h30, puis métro vers le palais. Les bagages restent avec toi toute la journée.","stops":[
+["8h15","Départ de l’appart, check-out fait","","","Limite de l’hôte : 11h. Passeport et ETA sur toi."],
+["8h30","Badge","w","51-53 Church Street, ~12 min","",1,"De 8h à 12h","keyout"],
+["8h40","Direction Buckingham","t","Edgware Road, Bakerloo → Oxford Circus, Victoria line → Green Park, ~20 min"],
+["9h15","Se placer devant Buckingham","w","~10 min depuis Green Park","Contre les grilles si possible. Sinon, les marches du Victoria Memorial."],
+["10h","Parade","","Cour du palais","",1,"Le moment fort","guard"],
+["10h45","Parc","w","Juste devant le palais","",0,"","j2|9h45"],
+["11h15","Horse Guards","w","~10 min","",0,"","j2|9h15"],
+["11h35","Westminster","w","~5 min","",1,"","j2|12h"],
+["12h05","Trafalgar","w","~10 min par Whitehall","",1,"","j2|9h"],
+["12h50","Camden","t","Charing Cross → Camden Town, Northern line directe","",1,"","j4|11h45"],
+["13h10","Déjeuner","w","~8 min","",1,"","j4|12h45"],
+["14h10","Lock","w","~2 min","",0,"","j4|12h30"],
+["14h30","Stables","w","~3 min","",0,"","j4|13h45"],
+["15h30","Retour","t","Camden Town → Victoria, 1 changement","",1,"Au plus tard","back"],
+["16h15","Gatwick","r","Southern, ~30 à 45 min","",1,"","lgw"],
+["17h","Arrivée à Gatwick","","","Vol à 19h45 : 2 h 45 de marge.",1]],"alt":"<b>En retard ?</b> Prends le Gatwick Express à Victoria (~30 min, 24 £). Ne quitte pas Camden après 16h."}],"info":{"j1|7h40":{"n":"Aéroport de Gatwick","q":"Le deuxième aéroport de Londres, au sud de la ville.","o":"Les trains partent de la gare de l’aéroport, collée au South Terminal. Une navette gratuite relie le North Terminal.","p":"Garder passeport et ETA à portée de main pour le contrôle."},
+"j1|8h40":{"n":"Train pour Victoria","q":"Gatwick Express : train direct sans arrêt jusqu’à Victoria. Les trains Southern font le même trajet avec quelques arrêts, souvent moins cher.","o":"Arrivée à London Victoria, ~30 à 45 min.","p":"Prends Southern, pas Gatwick Express : 19,20 £ sans contact à cette heure de pointe, contre 24 £. Compare avec l’aller simple papier Southern à l’automate, annoncé autour de 15 £."},
+"j1|9h40":{"n":"Station Bond Street","q":"Station de métro sur Oxford Street, à l’ouest d’Oxford Circus.","o":"Depuis Victoria : Victoria line jusqu’à Green Park, puis Jubilee line jusqu’à Bond Street. Sortir côté Oxford Street.","p":"Une carte ou un téléphone chacun, et toujours le même. Tout est expliqué dans la partie Transports."},
+"j1|10h":{"n":"Disney Store","q":"Le flagship britannique de Disney : deux étages de peluches, costumes, figurines, et un espace Star Wars et Marvel.","o":"350-352 Oxford Street, W1C 1JH. À environ 100 m de la station Bond Street.","p":"Être devant à 10h pile : chaque matin, le premier client ouvre la boutique avec une clé géante et repart avec une mini-clé."},
+"j1|11h15":{"n":"Oxford Street","q":"La grande rue commerçante de Londres, de Marble Arch à Tottenham Court Road, avec ses illuminations de Noël au-dessus de la chaussée.","o":"Marcher vers l’est, de Bond Street jusqu’au carrefour d’Oxford Circus.","p":"Le grand magasin Selfridges (400 Oxford Street) est tout près du Disney Store, pour ses vitrines de Noël."},
+"j1|11h30":{"n":"Gymshark","q":"Marque britannique de vêtements de sport, née en 2012 dans un garage à Solihull. C’est son premier magasin permanent : boutique, espace d’entraînement et un bar Joe & The Juice.","o":"165 Regent Street, W1S 3BE. Depuis Oxford Circus, descendre Regent Street vers le sud.","p":""},
+"j1|12h":{"n":"Hamleys","q":"Le plus vieux et le plus grand magasin de jouets de Londres, fondé en 1760 : 7 étages, avec des démonstrations de jouets en continu.","o":"188-196 Regent Street, W1B 5BT. Station la plus proche : Oxford Circus.","p":"Monter directement en haut, puis redescendre étage par étage."},
+"j1|12h45":{"n":"Build-A-Bear","q":"L’atelier où l’on fabrique sa peluche : on choisit l’ourson, on le fait rembourrer devant soi, puis on l’habille.","o":"Au 3e étage de Hamleys.","p":"Plan B s’il y a trop de monde : le Build-A-Bear ouvert en octobre 2026 dans le Hard Rock Cafe de Piccadilly Circus."},
+"j1|13h15":{"n":"Carnaby Street","q":"La rue piétonne mythique du « Swinging London » des années 60. Aujourd’hui : mode, baskets, et décorations suspendues au-dessus de la rue.","o":"Parallèle à Regent Street, côté est, juste derrière Hamleys. On y accède par Ganton Street ou Beak Street.","p":"Au bout nord, le grand magasin Liberty et sa façade à colombages, sur Great Marlborough Street. Kingly Court, cour de restaurants sur plusieurs niveaux, donne aussi sur Carnaby."},
+"j1|13h45":{"n":"Soho","q":"Le quartier animé de petites rues, cafés, bars et boutiques du centre de Londres.","o":"Entre Regent Street et Charing Cross Road. À faire : Old Compton Street et Soho Square.","p":""},
+"j1|14h15":{"n":"Chinatown","q":"Le quartier chinois : rues piétonnes sous les lanternes rouges, restaurants, pâtisseries.","o":"Autour de Gerrard Street, entre Leicester Square et Shaftesbury Avenue. À 5 min de Piccadilly Circus.","p":"Entrer par les portes chinoises de Gerrard Street ou de Wardour Street."},
+"j1|15h":{"n":"Lego Store","q":"Le flagship Lego : un arbre en Lego sur toute la hauteur du magasin, l’Aston Martin de James Bond en taille réelle (on peut monter dedans), un bus à impériale de 270 884 briques à l’étage.","o":"3 Swiss Court, Leicester Square, W1D 6AP. Stations Leicester Square ou Piccadilly Circus.","p":"Ferme à 17h le 31 (horaire officiel Lego). C’est pour ça qu’il passe avant les clés."},
+"j1|15h30":{"n":"M&M’s World","q":"Le plus grand magasin de bonbons au monde selon la marque : 4 étages, un mur de plus de 100 variétés de M&M’s, et la possibilité d’imprimer sa photo sur les bonbons.","o":"1 Swiss Court, W1D 6AP, voisin direct du Lego Store, sur Leicester Square.","p":"Horaires élargis pendant les fêtes : à vérifier pour le 31."},
+"j1|16h":{"n":"Neal’s Yard et Seven Dials","q":"Neal’s Yard : une petite cour aux façades multicolores, grande comme un court de tennis, avec cafés et boutiques bio. Seven Dials : le carrefour où se rejoignent sept rues, autour d’une colonne à cadrans solaires.","o":"Neal’s Yard a deux entrées étroites, faciles à rater : une sur Monmouth Street, une sur Shorts Gardens, à côté de la fromagerie Neal’s Yard Dairy. Seven Dials est à 2 min, en haut de Monmouth Street. Station Covent Garden à 5 min.","p":"Neal’s Yard Dairy, référence des fromages britanniques, est à 30 secondes de l’entrée de la cour."},
+"j1|16h30":{"n":"Covent Garden","q":"L’ancien marché aux fruits et légumes de Londres. La grande halle couverte abrite boutiques et stands, et des artistes de rue jouent sur la piazza.","o":"Covent Garden Piazza, WC2E. Station Covent Garden (Piccadilly line).","p":"La station Covent Garden est souvent bondée : marcher jusqu’à Leicester Square est souvent plus rapide."},
+"j1|17h":{"n":"Somerset House","q":"Un palais du 18e siècle au bord de la Tamise. L’hiver, sa cour devient une patinoire illuminée, avec un grand sapin.","o":"Strand, WC2R 1LA. Rive nord, au bord de la Tamise, juste à côté de Waterloo Bridge et à ~8 min de Covent Garden. Métro Temple (~2 min). Depuis Westminster Pier : ~25 min à pied le long du fleuve.","p":"L’entrée dans la cour est gratuite. Patiner coûte de 13 à 28,50 £, plus 1,50 £ de frais, sur réservation. Patinoire ouverte jusqu’au 10 janvier."},
+"j1|17h30":{"n":"Les illuminations de Regent Street","q":"Les décorations de Noël suspendues au-dessus de Regent Street, allumées à la nuit tombée.","o":"Depuis Piccadilly Circus, remonter un bout de Regent Street, puis couper vers Covent Garden.","p":""},
+"j1|20h":{"n":"Feu d’artifice du Nouvel An","q":"Le grand feu d’artifice de la ville, tiré autour du London Eye juste après les douze coups de Big Ben à minuit.","o":"Uniquement par la porte écrite sur ton billet. Repère la rive : les ponts de Westminster et de Waterloo sont fermés dès 14h.","p":"Dernière entrée à 22h30, sans ressortie possible. Ni sac à dos, ni valise, ni verre. Pièce d’identité, billet sur le téléphone, batterie chargée."},
+"j1|0h30":{"n":"Retour de nuit","q":"Retour à l’appart après le feu.","o":"Marcher ~25 min jusqu’à Green Park (Jubilee, vers St John’s Wood) ou Oxford Circus (Bakerloo, vers Marylebone).","p":"Le métro roule presque partout toute la nuit, au tarif normal. Fermées après le feu : Charing Cross, Westminster, Embankment, Temple, Piccadilly Circus et Leicester Square."},
+"j2|9h":{"n":"Trafalgar Square","q":"La grande place de Londres : la colonne de Nelson gardée par quatre lions de bronze, des fontaines, et la National Gallery en fond.","o":"Remonter Whitehall, ~10 min. La station Charing Cross est sur la place.","p":"Le « quatrième socle », dans un coin de la place, accueille une œuvre d’art contemporain qui change régulièrement."},
+"j2|9h15":{"n":"Downing Street et Horse Guards","q":"Downing Street : la rue du Premier ministre (le n°10), fermée par une grille gardée. Horse Guards : le bâtiment où deux cavaliers de la garde à cheval sont en faction côté Whitehall, avec derrière l’esplanade de Horse Guards Parade.","o":"Au bout du parc, traverser l’esplanade de Horse Guards pour sortir sur Whitehall.","p":"Photo avec les cavaliers possible, sans les toucher ni toucher les chevaux."},
+"j2|9h45":{"n":"St James’s Park et The Mall","q":"St James’s Park : le plus ancien parc royal de Londres, avec son lac et ses pélicans. The Mall : la grande avenue rouge qui va d’Admiralty Arch à Buckingham Palace.","o":"Depuis le palais, prendre les allées du parc vers l’est.","p":"Depuis le pont bleu au milieu du lac : Buckingham d’un côté, les toits de Whitehall de l’autre."},
+"j2|12h":{"n":"Big Ben et Westminster Abbey","q":"Big Ben est la cloche de la tour Elizabeth, au Palais de Westminster, le Parlement. L’abbaye de Westminster accueille les couronnements et les mariages royaux.","o":"Au bout de Whitehall, à ~5 min de Downing Street.","p":"Tu l’auras vu illuminé le 1er au soir. De jour, c’est l’horloge et la façade qu’on voit le mieux."},
+"j2|13h":{"n":"Gare de Waterloo","q":"Une des plus grandes gares de Londres. Son grand hall et son horloge suspendue sont un point de rendez-vous classique.","o":"À 10 min à pied du London Eye, en passant derrière County Hall.","p":"L’entrée monumentale, la Victory Arch, est un mémorial de la Première Guerre mondiale. La Bakerloo te ramène d’ici en direct."},
+"j2|14h15":{"n":"Hyde Park et Winter Wonderland","q":"Hyde Park : l’immense parc royal de Londres. Winter Wonderland : la grande fête de Noël du parc, avec la plus grande patinoire en plein air du Royaume-Uni et une grande roue de 70 m.","o":"Entrée près de Hyde Park Corner, à ~15 min à pied de Green Park.","p":"Ton créneau d’entrée : entre 14h et 15h, pas après. Une fois dedans, tu restes le temps que tu veux."},
+"j2|15h30":{"n":"Natural History Museum","q":"Le musée d’histoire naturelle, dans un bâtiment spectaculaire : le squelette de baleine bleue « Hope » dans le grand hall, et la galerie des dinosaures.","o":"Cromwell Road, SW7 5BD. Station South Kensington, reliée au musée par un tunnel piéton.","p":"Ton billet : 16h30. Fermeture à 17h50, donc 1 h 20 sur place. Va directement à la baleine, puis aux dinosaures."},
+"j2|17h50":{"n":"Harrods","q":"Le grand magasin de luxe le plus célèbre de Londres, avec ses halls gourmets au rez-de-chaussée.","o":"87-135 Brompton Road, SW1X 7XL. Station Knightsbridge, 10 min à pied du musée.","p":"Horaires du 1er janvier non vérifiés. Si c’est fermé, la façade illuminée vaut le détour."},
+"j3|10h":{"n":"Portobello Road","q":"Un marché d’environ 1,6 km dans Notting Hill : antiquités (le samedi), vintage, street food et façades colorées. Le décor du film Coup de foudre à Notting Hill.","o":"Descendre à Ladbroke Grove, au milieu du marché, ou à Notting Hill Gate, au bout sud côté antiquaires.","p":"Les galeries d’antiquaires entre Chepstow Villas et Westbourne Grove n’ouvrent que le samedi, de 7h à 16h environ."},
+"j3|13h":{"n":"Direction St Paul’s","q":"Le trajet le plus long de la journée.","o":"Central line directe de Notting Hill Gate à St Paul’s.","p":""},
+"j3|13h45":{"n":"Cathédrale St Paul’s","q":"La cathédrale à dôme de Christopher Wren. À l’intérieur, dans le dôme : la galerie des murmures.","o":"St Paul’s Churchyard, EC4M 8AD. Station St Paul’s (Central line).","p":"Visite intérieure : 27 £ par adulte, dernière entrée 16h."},
+"j3|14h15":{"n":"Millennium Bridge","q":"La passerelle piétonne en acier qui relie St Paul’s à la Tate Modern, sur la rive sud.","o":"Descendre au sud de la cathédrale, tout droit vers la Tamise.","p":"Se retourner au milieu du pont : vue parfaite sur le dôme. La Tate Modern, musée d’art moderne gratuit, est au bout."},
+"j3|14h45":{"n":"Borough Market","q":"Le grand marché gourmand de Londres, sur le même site depuis 1756 : produits frais et dizaines de stands de street food.","o":"8 Southwark Street, SE1 1TL, à côté de la station London Bridge. Ouvert de 9h à 17h le samedi.","p":"Très fréquenté le samedi. Ferme à 17h."},
+"j3|15h45":{"n":"Tower Bridge","q":"Le pont basculant néogothique, emblème de Londres, ouvert en 1894.","o":"Juste à côté de la Tour de Londres. Avancer sur le pont, puis revenir côté Tour pour le bateau.","p":"Descends sur le quai, au pied de la Tour, pour voir le pont en entier."},
+"j3|16h15":{"n":"Tour de Londres","q":"Forteresse médiévale qui garde les Joyaux de la Couronne, avec ses gardiens « Beefeaters » et ses corbeaux.","o":"Tower Hill, EC3N 4AB, au nord de Tower Bridge. Station Tower Hill.","p":"Ferme à 16h30 en hiver : à cette heure, on la voit de l’extérieur."},
+"j3|18h":{"n":"Leadenhall Market","q":"Un marché couvert victorien de 1881, aux arcades peintes. Il a servi de décor au Chemin de Traverse dans le premier Harry Potter.","o":"Gracechurch Street, EC3V 1LT. Depuis Borough, traverser London Bridge, ~15 min.","p":"Le passage est ouvert en permanence. Le samedi, beaucoup de boutiques sont fermées : on y va pour le décor."},
+"j4|10h":{"n":"Mundo Pixar Experience","q":"Une exposition immersive de 14 salles qui reproduisent en taille réelle les décors des films Pixar : la chambre d’Andy (Toy Story), l’usine de Monstres & Cie, la cuisine de Ratatouille...","o":"Fulton Road, Wembley Park, HA9 0TF. À ~5 min à pied de la station Wembley Park.","p":"Une chasse aux balles Pixar est cachée dans l’expo. Prévois 1 h à 1 h 30."},
+"j4|11h45":{"n":"Camden High Street","q":"La rue principale de Camden, connue pour ses façades ornées de sculptures géantes au-dessus des boutiques.","o":"Northern line directe de Charing Cross à Camden Town, ~15 min.","p":""},
+"j4|12h30":{"n":"Camden Lock et Regent’s Canal","q":"L’écluse et le pont sur le Regent’s Canal, au cœur du quartier.","o":"Au bout nord de Camden High Street.","p":""},
+"j4|12h45":{"n":"Camden Market","q":"Les marchés de Camden et leurs stands de street food du monde entier.","o":"Camden Lock Place, NW1 8AF.","p":""},
+"j4|13h45":{"n":"Stables Market","q":"La partie du marché installée dans d’anciennes écuries : vintage, déco, artisanat.","o":"Le long de Chalk Farm Road, à côté de Camden Lock.","p":"Très fréquenté le dimanche : garde ton bagage devant toi."},
+"key":{"n":"KeyNest : récupérer le badge","q":"Le point de retrait du badge de l’immeuble, dans une épicerie. Il faut le code de retrait envoyé par l’hôte.","o":"Westbury Food & Wine, 51-53 Church Street, NW8 8EE. Métro Edgware Road (Bakerloo), puis ~6 min à pied.","p":"Dernier retrait à 22h30. Après, la remise d’urgence coûte 40 £. Pas de code reçu à 14h : appelle l’hôte sans attendre."},
+"flat":{"n":"L’appart : poser les bagages","q":"Le studio 2, dans l’appartement 38. Arrivée possible à partir de 15h.","o":"38 Lavendon House, 8 Paveley Street, NW8 8TJ. À ~12 min à pied de Church Street. Ascenseur, étage 5, appartement 38.","p":"Le badge ouvre l’immeuble. Un code ouvre l’appartement et la chambre : il est envoyé le jour même, si le formulaire d’arrivée est rempli."},
+"pixgo":{"n":"Direction Wembley Park","q":"Le trajet du matin, en direct.","o":"À pied jusqu’à St John’s Wood (~15 min), puis Jubilee line directe jusqu’à Wembley Park (~15 min).","p":"Service réduit le 1er janvier. Vérifie le premier métro sur TfL la veille."},
+"parade":{"n":"Le départ de la parade du Nouvel An","q":"Fanfares, danseurs et ballons géants. Gratuit, debout au bord de la rue. De 13h à 16h30.","o":"Départ sur Piccadilly, devant l’hôtel Ritz, à côté de la station Green Park.","p":"Reste côté Green Park (trottoir sud) : tu pourras repartir à pied vers Hyde Park Corner sans traverser le défilé."},
+"boat":{"n":"Croisière sur la Tamise","q":"Le bateau City Cruises de Tower Pier à Westminster, à la nuit tombée. Il passe devant le London Eye et Big Ben illuminés.","o":"Tower Pier, EC3N 4DT, au pied de la Tour de Londres. Montre le billet au personnel du quai.","p":"Départ visé : 16h35. Dernier bateau : 17h15. Après, ton billet ne sert plus."},
+"bus":{"n":"Le bus des décorations de Noël","q":"75 à 90 min en bus à étage ouvert, sans arrêt, avec un guide en anglais : Regent Street, Oxford Street, Trafalgar Square.","o":"Devant le 1-5 Coventry Street, W1D 6BH, entre Piccadilly Circus et Leicester Square.","p":"Sois là à 19h15. Le bus est à ciel ouvert : bonnet, gants, écharpe."},
+"keyout":{"n":"KeyNest : rendre le badge","q":"Le retour du badge, obligatoire au départ.","o":"Westbury Food & Wine, 51-53 Church Street, NW8 8EE.","p":"Retour accepté de 8h à 12h. Garde une preuve du dépôt. Badge oublié : des frais sont prévus."},
+"ralph":{"n":"Ralph’s Coffee, le café Ralph Lauren","q":"Le café de la marque, à l’entrée de la boutique : cafés, pâtisseries et déco Ralph Lauren.","o":"1 New Bond Street, W1S 3RL. À ~8 min à pied de Gymshark, par les petites rues de Mayfair.","p":"Ouvert de 10h à 19h le jeudi. Horaire du 31 à confirmer au +44 20 4576 1200. Très peu de places assises : sinon, prends à emporter."},
+"scrday":{"n":"Piccadilly Circus : les grands écrans de jour","q":"Le carrefour aux écrans publicitaires géants, avec la fontaine surmontée de la statue surnommée « Eros ».","o":"Au bas de Regent Street, à ~5 min de Leicester Square.","p":"Place-toi sur les marches de la fontaine, face aux écrans. Garde le même angle pour la photo de nuit."},
+"scrnight":{"n":"Piccadilly Circus : les grands écrans de nuit","q":"Le même carrefour, deux heures plus tard, une fois la nuit tombée.","o":"Sortie de la station Piccadilly Circus, juste devant les écrans.","p":"Refais la photo de 15h30 au même endroit."},
+"west":{"n":"Big Ben et Westminster Abbey, de nuit","q":"La tour de l’horloge du Parlement et l’abbaye des couronnements, illuminées.","o":"Parliament Square, à la sortie de la station Westminster.","p":"La parade est finie depuis 16h30. Tu revois les deux de jour le 3 au matin."},
+"eye":{"n":"Pont de Westminster et London Eye","q":"Le pont face au Parlement, puis la grande roue au bord de la Tamise.","o":"Traverser le pont vers la rive sud. Le London Eye est à ~5 min, à gauche.","p":"La plus belle photo de Big Ben se prend depuis le pont. Pour monter dans la roue, vérifie qu’elle tourne et réserve."},
+"guard":{"n":"Buckingham : la Sunday Parade","q":"Le dimanche, ce n’est pas la relève complète. La Garde défile dans la cour avec son drapeau, en musique avec la fanfare des Irish Guards. Il n’y a pas d’échange de garde ce jour-là.","o":"Dans la cour du palais, visible depuis les grilles. À ~10 min à pied de Green Park.","p":"Aucune cérémonie n’est prévue le 1er janvier, et celle du 2 est une simple inspection à 15h, sans grand défilé. Le 3 à 10h est donc ton meilleur créneau. Annulation possible par mauvais temps."},
+"back":{"n":"Retour vers Victoria","q":"Le trajet à ne pas décaler.","o":"Northern line de Camden Town à Warren Street, puis Victoria line jusqu’à Victoria. ~30 min.","p":"Si Camden Town est en sortie seule : Mornington Crescent, ~10 min à pied."},
+"lgw":{"n":"Train pour Gatwick","q":"Southern, ou Gatwick Express si tu es en retard.","o":"Départ de Victoria, ~30 à 45 min.","p":"Des travaux touchent la ligne jusqu’au 3 janvier. Vérifie ton train sur National Rail la veille, et encore à midi."}},
+"checks":[["form","Formulaire d’arrivée de l’hôte","Avant le 30/12 à 15h, heure de Londres. Arrivée 16h20, départ 3/01 à 8h15",1],
+["eta","ETA et passeport, pour chaque voyageur","Sans ETA, pas d’embarquement",1],
+["age","Tous les voyageurs ont 18 ans ou plus","L’hôte n’accepte pas les mineurs",1],
+["code","Code de retrait KeyNest reçu","À réclamer à l’hôte le 30/12",1],
+["boat2","Billets bateau : un par personne","Le billet photographié indique 1 adulte"],
+["bus2","Bus de Noël : nombre de places","Le billet n’affiche pas de quantité"],
+["nhm","Natural History Museum : un billet par personne","1/01 à 16h30"],
+["nye","Billets du feu : porte et rive repérées","Entrée de 20h à 22h30"],
+["cb","Une carte ou un téléphone par personne","Impossible de valider à deux avec la même carte"],
+["vol","Compagnie : limite de dépôt bagage","Vol du 3/01 à 19h45"],
+["train","Train Victoria → Gatwick du 3/01","À vérifier la veille, travaux sur la ligne"]]};
+const meta={
+ j1:{c:'#e2231a',num:'31',kick:'Jour 1 · jeudi 31 décembre',title:'Le West End, les clés, puis minuit sur la Tamise',
+   pas:24000,
+   sum:'Les boutiques et le café Ralph Lauren d’abord, bagages en main. Les clés à 16h. Puis on ressort léger pour les écrans de nuit et le feu d’artifice.',
+   hl:[['10h','Le Disney Store à l’ouverture'],['11h15','Le café Ralph Lauren'],['15h30','Les grands écrans de jour'],['16h05','Les clés, puis l’appart'],['17h45','Les grands écrans de nuit'],['Minuit','Le feu d’artifice']]},
+ j2:{c:'#1f4fd8',num:'1',kick:'Jour 2 · vendredi 1er janvier',title:'Pixar, Winter Wonderland, les dinosaures et Big Ben',
+   pas:20000,
+   sum:'La journée des billets. Wembley le matin, Hyde Park à 14h, le musée à 16h30. Puis Big Ben, le London Eye et Waterloo illuminés.',
+   hl:[['10h','Mundo Pixar Experience'],['13h','Le départ de la parade'],['14h','Winter Wonderland'],['16h30','Le Natural History Museum'],['18h40','Big Ben et le London Eye']]},
+ j3:{c:'#009a49',num:'2',kick:'Jour 3 · samedi 2 janvier',title:'Notting Hill, la City, le bateau et le bus de Noël',
+   pas:20000,
+   sum:'Portobello au complet, Tower Bridge au coucher du soleil, puis la Tamise en bateau et Londres illuminée en bus.',
+   hl:[['10h','Portobello Road'],['15h05','Leadenhall Market'],['16h35','La croisière sur la Tamise'],['17h45','Somerset House'],['19h30','Le bus des décorations']]},
+ j4:{c:'#b0127a',num:'3',kick:'Jour 4 · dimanche 3 janvier',title:'Buckingham, Westminster, Camden, et l’avion du soir',
+   pas:14000,
+   sum:'Le badge rendu dès 8h30. Le Londres royal le matin, Camden le midi, Gatwick en fin de journée.',
+   hl:[['8h30','Rendre le badge'],['10h','La parade de Buckingham'],['12h50','Camden Town'],['19h45','Le vol retour']]}
+};
+const modes={w:'À pied',t:'Métro',r:'Train'};
+const days=DATA.days,info=DATA.info;
+const esc=s=>String(s??'');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+document.getElementById('nav').innerHTML+=days.map(d=>`<a href="#${d.id}" style="--dc:${meta[d.id].c}"><i></i>${d.tab}</a>`).join('')+'<a href="#transports">Transports</a><a href="#budget">Budget</a><a href="#pratique">Pratique</a><button class="present" id="go">Présenter</button>';
+document.getElementById('chips').innerHTML=days.map(d=>`<a class="chip" href="#${d.id}" style="--dc:${meta[d.id].c}">${meta[d.id].kick.split(' · ')[1]}</a>`).join('');
+const nStops=days.reduce((a,d)=>a+d.stops.length,0);
+document.getElementById('figs').innerHTML=[['4','jours'],[nStops,'étapes'],['~78 000','pas'],['3','nuits']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+document.getElementById('lines').innerHTML=days.map(d=>{const m=meta[d.id];return `<a class="ln" href="#${d.id}" style="--dc:${m.c}"><div class="lab">${d.tab}<small>${m.title}</small></div><div class="track">${m.hl.map(h=>`<span class="st">${h[1]}</span>`).join('')}</div></a>`}).join('');
+
+const ic={
+ fort:'<path d="M8 56V20h4v-6h4v6h4v-6h4v6h16v-6h4v6h4v-6h4v6h4v36H38V44a6 6 0 0 0-12 0v12z"/>',
+ ship:'<path d="M2 42h60l-7 12H10zM16 34h32v6H16zM24 24h16v8H24zM31 8h3v14h-3zM8 36h6v4H8zM50 36h6v4h-6z"/>',
+ shard:'<path d="M31 2h2l15 56H16z"/>',
+ walkie:'<path d="M16 10q16-8 32 0l-5 48H21zM52 30h8v28h-9zM6 36h11l1 22H6z"/>',
+ globe:'<path d="M4 34 12 20h40l8 14zM8 36h48v20H8z"/><path d="M16 40h5v7h-5zM30 40h5v7h-5zM44 40h5v7h-5z" fill="var(--card)"/>',
+ tate:'<path d="M28 6h8v26h22v24H6V32h22z"/>',
+ dome:'<path d="M31 2h2v8h-2zM29 10h6v5h-6zM18 30a14 14 0 0 1 28 0zM16 32h32v6H16zM6 40h52v16H6zM6 26h7v14H6zM51 26h7v14h-7z"/>',
+ oxo:'<path d="M26 6h12v30H26zM6 38h52v18H6z"/><path d="M29 11h6v5h-6zM29 19h6v5h-6zM29 27h6v5h-6z" fill="var(--card)"/>',
+ theatre:'<path d="M18 8h12v18H18zM38 14h12v12H38zM6 28h52v6H6zM10 37h44v6H10zM6 46h52v10H6z"/>',
+ palace:'<path d="M32 12 46 24H18zM4 26h56v4H4zM6 32h6v24H6zM16 32h6v24h-6zM27 32h10v24H27zM42 32h6v24h-6zM52 32h6v24h-6zM4 56h56v3H4z"/>',
+ needle:'<path d="M32 2l4 6 3 42H25l3-42zM20 50h24v8H20z"/>',
+ hall:'<path d="M4 26q28-16 56 0v6H4zM8 34h48v14H8zM4 50h56v7H4z"/>',
+ wheel:'<path d="M32 4a24 24 0 1 0 .1 0zm0 4a20 20 0 1 1-.1 0z" fill-rule="evenodd"/><path d="M31 8h2v40h-2zM12 27h40v2H12zM30 28l-12 32h4l10-26 10 26h4L34 28z"/>',
+ ben:'<path d="M32 1l8 13v42H24V14zM42 38h18v18H42z"/><circle cx="32" cy="22" r="5.5" fill="var(--card)"/>'};
+const river=()=>{const L=(i,n,t)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ic[i]}</svg><span>${n}<small>${t}</small></span>`;
+ const rows=[['h','À ta gauche','↓ sens du bateau','À ta droite'],['b','Tower Bridge, derrière toi'],
+ [L('ship','HMS Belfast','Navire de guerre de 1938'),'Départ Tower Pier',L('fort','Tour de Londres','Forteresse des Joyaux')],
+ [L('shard','The Shard','La tour la plus haute du pays'),'',L('walkie','Les tours de la City','Dont le « Walkie-Talkie »')],
+ ['b','London Bridge'],['b','Southwark Bridge'],
+ [L('globe','Le Globe','Le théâtre de Shakespeare, reconstruit'),'',''],['b','Millennium Bridge'],
+ [L('tate','Tate Modern','L’ancienne centrale électrique'),'',L('dome','St Paul’s','Le grand dôme')],
+ ['b','Blackfriars Bridge'],
+ [L('oxo','OXO Tower','Les lettres sur la tour'),'',''],
+ [L('theatre','National Theatre','Gros blocs de béton éclairés'),'',L('palace','Somerset House','Ta prochaine étape à pied')],
+ ['b','Waterloo Bridge'],
+ [L('hall','Southbank Centre','Salles de concert'),'',L('needle','L’Aiguille de Cléopâtre','Un obélisque égyptien')],
+ ['b','Golden Jubilee Bridges'],
+ [L('wheel','London Eye','La grande roue illuminée'),'Arrivée Westminster Pier',L('ben','Big Ben','Et le Parlement')],
+ ['b','Westminster Bridge, devant toi']];
+ return `<div class="riv"><h4>Ce que tu verras depuis le bateau</h4><p>Regarde vers l’avant. Les monuments arrivent dans cet ordre, de haut en bas. Mets-toi dehors, à l’arrière ou sur le pont supérieur.</p>${rows.map(x=>x[0]==='b'?`<div class="rr br"><div></div><div class="w">Pont</div><div>${x[1]}</div></div>`:x[0]==='h'?`<div class="rr hd"><div class="g">${x[1]}</div><div class="w">${x[2]}</div><div class="d">${x[3]}</div></div>`:`<div class="rr"><div class="g">${x[0]}</div><div class="w">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('')}</div>`};
+const stopHTML=(d,s)=>{const [t,n,mo,h,tip,big,flag,k]=s;const f=info[k];
+ return `<li class="stop${big?' big':''}"><div class="time">${t}</div><div class="rail"><span class="dot"></span></div><div class="body">
+ <h3>${f?f.n:n}${flag?`<span class="flag">${flag}</span>`:''}</h3>
+ ${h?`<span class="how">${mo?modes[mo]+' · ':''}${h}</span>`:''}
+ ${tip?`<p class="tip">${tip}</p>`:''}
+ ${f?`<div class="fiche"><div><b>C’est quoi</b>${f.q}</div><div><b>Où exactement</b>${f.o}</div>${f.p?`<div><b>Bon plan</b>${f.p}</div>`:''}</div>`:''}
+ ${k==='boat'?river():''}</div></li>`};
+
+document.getElementById('days').innerHTML=days.map(d=>{const m=meta[d.id];return `<section class="band day" id="${d.id}" style="--dc:${m.c}"><div class="wrap">
+ <div class="dhead"><div class="dnum">${m.num}</div><div><div class="kick">${m.kick}</div><h2>${m.title}</h2><p>${m.sum}</p><div class="pas"><b>~${m.pas.toLocaleString('fr-FR')}</b> pas, soit ~${Math.round(m.pas/1350)} km</div></div></div>
+ <div class="hl">${m.hl.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join('')}</div>
+ <div class="note">${d.note}</div>
+ <ol class="stops">${d.stops.map(s=>stopHTML(d,s)).join('')}</ol>
+ ${d.alt?`<div class="alt">${d.alt}</div>`:''}
+ </div></section>`}).join('');
+
+const fixed=[['j1','16h05','Clés chez KeyNest','31/12, dernier retrait 22h30'],['j1','20h','Feu d’artifice','31/12, dernière entrée 22h30'],['j2','10h','Mundo Pixar','1/01, Wembley Park'],['j2','14h','Winter Wonderland','1/01, entrée jusqu’à 15h'],['j2','16h30','Natural History Museum','1/01, ferme à 17h50'],['j3','16h35','Bateau à Tower Pier','2/01, dernier départ 17h15'],['j3','19h30','Bus de Noël','2/01, Coventry Street, être là à 19h15'],['j4','8h30','Badge rendu','3/01, entre 8h et 12h'],['j4','10h','Parade de Buckingham','3/01, en place à 9h15'],['j4','15h30','Départ de Camden','3/01, vol à 19h45']];
+document.getElementById('fix').innerHTML=fixed.map(([d,t,n,w])=>`<li style="--dc:${meta[d].c}"><b>${t}</b><span>${n}<small>${w}</small></span></li>`).join('');
+const costs=[['j1','Jeudi 31',28.1,'Southern Gatwick → Victoria en heure de pointe 19,20 £ + métro plafonné 8,90 £, retour de nuit compris'],['j2','Vendredi 1er',12.8,'Métro plafonné en zones 1-4, aller-retour à Wembley compris'],['j3','Samedi 2',8.9,'Métro plafonné en zones 1-2'],['j4','Dimanche 3',19.6,'Métro plafonné 8,90 £ + Southern Victoria → Gatwick 10,70 £']];
+const gbp=x=>x.toFixed(2).replace('.',',')+' £',eur=x=>'~'+Math.round(x*1.15)+' €',total=costs.reduce((a,c)=>a+c[2],0);
+document.getElementById('t1').textContent=gbp(total)+' · '+eur(total);
+document.getElementById('t2').textContent=gbp(total*2)+' · '+eur(total*2);
+document.getElementById('costs').innerHTML=costs.map(([d,n,p,w])=>`<div class="cost" style="--dc:${meta[d].c};--w:${(p/28.1*100).toFixed(0)}%"><b>${n}</b><span class="p">${gbp(p)}</span><i></i><small>${w}</small></div>`).join('');
+
+const cl=document.getElementById('checks');
+cl.innerHTML=DATA.checks.map(([k,t,w,hot])=>`<li><label><input type="checkbox" id="s-${k}" data-k="${k}"${store.get('lsite-'+k)==='1'?' checked':''}><span>${t}<small class="${hot?'hot':''}">${w}</small></span></label></li>`).join('');
+cl.addEventListener('change',e=>{const i=e.target;if(i.dataset.k)store.set('lsite-'+i.dataset.k,i.checked?'1':'0')});
+
+/* skyline scene */
+const sky=(w,h,id)=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+ let stars='';for(let i=0;i<70;i++)stars+=`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*h*.45).toFixed(0)}" r="${(r()*1.5+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`;
+ const cols=['#e2231a','#ffd76a','#4f8bff','#2ee07a','#ff4fb8'];
+ const bursts=[[.62,.22,90],[.80,.16,70],[.48,.12,60],[.90,.30,55],[.70,.36,48]].map(([x,y,R],k)=>{let g='';const c=cols[k%cols.length];for(let a=0;a<360;a+=15){const t=a*Math.PI/180;g+=`<line x1="${(Math.cos(t)*R*.25).toFixed(1)}" y1="${(Math.sin(t)*R*.25).toFixed(1)}" x2="${(Math.cos(t)*R).toFixed(1)}" y2="${(Math.sin(t)*R).toFixed(1)}"/>`}
+  return `<g transform="translate(${(x*w).toFixed(0)} ${(y*h).toFixed(0)})"><g class="burst" style="animation-delay:${k*.9}s" stroke="${c}" stroke-width="3" stroke-linecap="round">${g}<circle r="${(R*.12).toFixed(0)}" fill="${c}" stroke="none"/></g></g>`}).join('');
+ const base=h-60;let far='';for(let x=0;x<w;x+=38){const hh=50+r()*110;far+=`<rect x="${x}" y="${base-hh}" width="34" height="${hh+60}"/>`}
+ const ex=w*.52,ey=base-170,er=150;let sp='';for(let a=0;a<360;a+=15){const t=a*Math.PI/180;sp+=`<line x1="${ex}" y1="${ey}" x2="${(ex+er*Math.cos(t)).toFixed(1)}" y2="${(ey+er*Math.sin(t)).toFixed(1)}"/>`}
+ let pods='';for(let a=0;a<360;a+=24){const t=a*Math.PI/180;pods+=`<circle cx="${(ex+er*Math.cos(t)).toFixed(1)}" cy="${(ey+er*Math.sin(t)).toFixed(1)}" r="7"/>`}
+ const bx=w*.33,tb=w*.74;
+ return `${stars}${bursts}
+ <g fill="#2a2058" opacity=".7">${far}</g>
+ <g fill="#120f2b">
+  <g stroke="#120f2b" fill="none" stroke-width="3">${sp}<circle cx="${ex}" cy="${ey}" r="${er}" stroke-width="8"/></g>${pods}
+  <polygon points="${ex-24},${base} ${ex},${ey} ${ex+24},${base}"/>
+  <rect x="${bx}" y="${base-250}" width="52" height="250"/><polygon points="${bx-6},${base-250} ${bx+58},${base-250} ${bx+26},${base-330}"/><rect x="${bx+20}" y="${base-370}" width="12" height="44"/>
+  <circle cx="${bx+26}" cy="${base-205}" r="17" fill="#ffd76a"/><circle cx="${bx+26}" cy="${base-205}" r="13" fill="#fff3c4"/>
+  <rect x="${bx+52}" y="${base-120}" width="${w*.08}" height="120"/>
+  <rect x="${w*.15}" y="${base-120}" width="110" height="120"/><ellipse cx="${w*.15+55}" cy="${base-120}" rx="64" ry="60"/><rect x="${w*.15+49}" y="${base-212}" width="12" height="36"/>
+  <rect x="${tb}" y="${base-210}" width="36" height="210"/><rect x="${tb+180}" y="${base-210}" width="36" height="210"/>
+  <polygon points="${tb-6},${base-210} ${tb+42},${base-210} ${tb+18},${base-262}"/><polygon points="${tb+174},${base-210} ${tb+222},${base-210} ${tb+198},${base-262}"/>
+  <rect x="${tb+36}" y="${base-180}" width="144" height="12"/>
+  <path d="M${tb-110} ${base-40} Q${tb+18} ${base-110} ${tb+18} ${base-40} Q${tb+108} ${base+10} ${tb+198} ${base-40} Q${tb+198} ${base-110} ${tb+330} ${base-40} L${tb+330} ${base-26} L${tb-110} ${base-26}Z"/>
+  <polygon points="${w*.92},${base} ${w*.955},${base-330} ${w*.99},${base}"/>
+  <rect x="0" y="${base}" width="${w}" height="80"/>
+ </g>
+ <rect x="0" y="${base+14}" width="${w}" height="46" fill="#7a2f5c" opacity=".35"/>`};
+document.getElementById('scene').innerHTML=sky(1400,520);
+
+/* presentation */
+const slides=[];
+slides.push({bg:'#0b1030',ink:'#fff',html:`<div class="s-k">Du 31 décembre 2026 au 3 janvier 2027</div><div class="s-t">Londres, le Nouvel An en quatre lignes</div><div class="s-sky"><svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${sky(1400,520)}</svg></div>`});
+slides.push({bg:'#0b1030',ink:'#fff',html:`<div class="s-k">Le programme</div><div class="s-t">Quatre jours, quatre lignes</div><ul class="s-l">${days.map(d=>`<li style="--sdc:${meta[d.id].c}"><span><b>${meta[d.id].kick.split(' · ')[1]}</b> · ${meta[d.id].title}</span></li>`).join('')}</ul>`});
+for(const d of days){const m=meta[d.id];
+ slides.push({bg:m.c,ink:'#fff',html:`<div class="s-k">${m.kick}</div><div class="s-t">${m.title}</div><p style="font-size:clamp(18px,2vw,26px);max-width:50ch;margin:18px 0 0">${m.sum}</p><ul class="s-l" style="--sdc:#fff">${m.hl.map(h=>`<li><span><b>${h[0]}</b> · ${h[1]}</span></li>`).join('')}</ul>`});
+ for(const s of d.stops){const f=info[s[7]];if(!f)continue;
+  slides.push({bg:'var(--bg)',ink:'var(--ink)',dc:m.c,html:`<div class="s-k" style="color:${m.c}">${m.kick}</div><div class="s-time">${s[0]}</div><div class="s-t" style="margin-top:4px">${f.n}</div><div class="s-g" style="--sdc:${m.c}"><div><b>C’est quoi</b>${f.q}</div><div><b>Où exactement</b>${f.o}</div>${f.p?`<div><b>Bon plan</b>${f.p}</div>`:''}</div>`});
+ }}
+slides.push({bg:'#0b1030',ink:'#fff',html:`<div class="s-k">Avant de partir</div><div class="s-t">Le mode d’emploi</div><ul class="s-l" style="--sdc:#ffd76a"><li>Formulaire de l’hôte avant le 30 à 15h</li><li>Passeport et ETA pour chacun</li><li>Une carte sans contact par personne</li><li>Clés avant 22h30 le 31, badge rendu le 3 avant 12h</li><li>Transport : ${gbp(total)} par personne au maximum</li></ul>`});
+slides.push({bg:'#e2231a',ink:'#fff',html:`<div class="s-t">Happy New Year, et bon voyage !</div><div class="s-sky"><svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${sky(1400,520)}</svg></div>`});
+
+const deck=document.getElementById('deck'),slide=document.getElementById('slide'),cnt=document.getElementById('count'),prog=document.getElementById('prog');
+let cur=0,last=null;
+const show=i=>{cur=Math.max(0,Math.min(slides.length-1,i));const s=slides[cur];deck.style.setProperty('--sbg',s.bg);deck.style.setProperty('--sink',s.ink);deck.style.setProperty('--sdc',s.dc||'#fff');slide.innerHTML=`<div class="in">${s.html}</div>`;slide.scrollTop=0;cnt.textContent=`${cur+1} / ${slides.length}`;prog.style.width=((cur+1)/slides.length*100)+'%'};
+const open=()=>{last=document.activeElement;deck.classList.add('on');document.body.style.overflow='hidden';show(cur);document.getElementById('next').focus()};
+const close=()=>{deck.classList.remove('on');document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}last?.focus?.()};
+document.getElementById('go').addEventListener('click',()=>{cur=0;open()});
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('full').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():deck.requestFullscreen();p?.catch?.(()=>{})}catch(e){}});
+slide.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=slide.getBoundingClientRect();show(cur+(e.clientX>r.left+r.width/3?1:-1))});
+document.addEventListener('keydown',e=>{if(!deck.classList.contains('on'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}else if(e.key==='Escape')close();else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+}
+</script>
+</body>
+</html>
